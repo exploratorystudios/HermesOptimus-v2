@@ -6,7 +6,7 @@
 
 **Core Components:**
 
-1.  **TI-BASIC Program (`HERMES15.8xp`):**
+1.  **TI-BASIC Program (`HERMESV2.8xp`):**
     * Performs word classification using the pre-loaded 30-50-12 neural network model.
     * Features a menu for classifying words and accessing information.
     * **Crucially, relies on the neural network model (matrices `[I]`, `[J]`, and lists `L₄`, `L₅`) being present in the calculator's RAM.** These files are created from CSVs using tools like SourceCoder/TokenIDE and then transferred by the user.
@@ -94,7 +94,7 @@ When trained using `train.py` with its comprehensive data augmentation pipeline,
 * **Advanced Encoding:** The hybrid encoding scheme requires sophisticated preprocessing that's impractical to implement on-calculator.
 * **Data Management:** Weights are trained on PC, converted to CSV files, then imported as standard TI Matrix and List files using SourceCoder.
 * **Memory Efficiency:**
-    * The main program file (`HERMES15.8xp`) remains compact without embedded weight data.
+    * The main program file (`HERMESV2.8xp`) remains compact without embedded weight data.
     * The calculator's RAM stores the matrices `[I]`, `[J]` and lists `L₄`, `L₅` (approx. 22.6KB for a 30-50-12 network).
     * With 24KB total calculator RAM, approximately 1.5KB remains available for program execution and temporary variables.
 
@@ -104,7 +104,7 @@ When trained using `train.py` with its comprehensive data augmentation pipeline,
 
 * **Calculator:** TI-84 Plus Silver Edition or compatible TI-84 Plus series model.
 * **Transfer Software:** TI Connect™ CE software.
-* **Calculator Memory:** Minimum free RAM of ~23KB to hold the program, matrices `[I]` (~1.2KB), `[J]` (~2.4KB), lists `L₄` (~0.2KB), `L₅` (~0.15KB), and operational variables. Total data ~22.6KB with 1.5KB overhead remaining.
+* **Calculator Memory:** Minimum free RAM of ~23KB to hold the program, matrices `[I]` (~1.2KB), `[J]` (~2.4KB), lists `L₄` (~0.2KB), `L₅` (~0.V2KB), and operational variables. Total data ~22.6KB with 1.5KB overhead remaining.
 
 ### Python Scripts:
 
@@ -115,12 +115,12 @@ When trained using `train.py` with its comprehensive data augmentation pipeline,
 
 ### TI-84 Program ("Hermes Optimus V2.0"):
 
-1.  **Obtain Program:** Get the `HERMES15.8xp` file (V2.0 with hybrid encoding support).
+1.  **Obtain Program:** Get the `HERMESV2.8xp` file (V2.0 with hybrid encoding support).
 2.  **Prepare Matrix/List Files:** Follow **Steps 1-3** in the "Usage Instructions & Workflow" section below to generate `[I].8xm`, `[J].8xm`, `L4.8xl`, and `L5.8xl` files or download the pretrained versions provided with Hermes Optimus V2.0.
 3.  **Transfer ALL Files:** Using TI Connect™ CE:
     * Click the "Calculator Explorer" icon (looks like two pages on the left toolbar).
     * Navigate to a desired location on your calculator in the right-hand pane (RAM or Archive).
-    * Drag and drop `HERMES15.8xp`, `[I].8xm`, `[J].8xm`, `L4.8xl`, and `L5.8xl` from your computer into the TI Connect CE window for your calculator. Ensure all files are sent.
+    * Drag and drop `HERMESV2.8xp`, `[I].8xm`, `[J].8xm`, `L4.8xl`, and `L5.8xl` from your computer into the TI Connect CE window for your calculator. Ensure all files are sent.
 
 ### Python Scripts:
 
@@ -190,7 +190,7 @@ This workflow details training the V2.0 model with hybrid encoding, preparing da
 3.  **Send Files:**
     * Click the "Calculator Explorer" icon (often on the left toolbar, may look like two pages).
     * Drag and drop the following files from your computer into the TI Connect CE window for your calculator (preferably into RAM):
-        * `HERMES15.8xp` (your main program file, V2.0)
+        * `HERMESV2.8xp` (your main program file, V2.0)
         * `[I].8xm`
         * `[J].8xm`
         * `L4.8xl`
@@ -199,7 +199,7 @@ This workflow details training the V2.0 model with hybrid encoding, preparing da
 
 **Step 5: Use Hermes Optimus on the Calculator**
 
-1.  **Run Program:** On your TI-84, press `[prgm]`, select `HERMES15`, and press `[enter]`.
+1.  **Run Program:** On your TI-84, press `[prgm]`, select `HERMESV2`, and press `[enter]`.
 2.  **Main Menu:** Select `CONTINUE`.
 3.  **Classifier Menu:**
     * `CLASSIFY`: Select this to input a 4-letter word. The program will use the matrices and lists directly from RAM with hybrid encoding applied on-calculator.
